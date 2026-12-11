@@ -48,7 +48,7 @@
 
                 <div class="mb-4">
                     <label class="label" for="image">
-                        Image
+                        Image <span class="text-gray-500">(facultative : une photo aléatoire sinon)</span>
                     </label>
                     <input
                         id="image"

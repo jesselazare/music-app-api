@@ -7,7 +7,7 @@
         <div class="relative aspect-square overflow-hidden">
             <img
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                :src="'storage/' + track.image"
+                :src="track.image_url"
                 :alt="track.title"
             >
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />

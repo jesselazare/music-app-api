@@ -29,15 +29,20 @@ class TrackController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'artist' => ['required', 'string', 'min:2', 'max:255'],
             'music' => ['required', 'file', 'mimes:mp3,wav', 'max:1000'],
-            'image' => ['required', 'file', 'image', 'max:1000'],
+            'image' => ['nullable', 'file', 'image', 'max:1000'],
         ]);
 
         $uuid = 'trk-' . Str::uuid();
 
         $musicExtension = $request->music->extension();
-        $imageExtension = $request->image->extension();
         $musicPath = $request->file('music')->storeAs('tracks/musics', $uuid . '.' . $musicExtension);
-        $imagePath = $request->file('image')->storeAs('tracks/images', $uuid . '.' . $imageExtension);
+
+        // Image facultative : sans image, Track::image_url renvoie une photo aléatoire
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imageExtension = $request->image->extension();
+            $imagePath = $request->file('image')->storeAs('tracks/images', $uuid . '.' . $imageExtension);
+        }
 
         Track::create([
             'uuid' => $uuid,

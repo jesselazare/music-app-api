@@ -23,7 +23,7 @@ class TrackFactory extends Factory
             'title' => fake()->sentence(3),
             'artist' => fake()->name(),
             'music' => 'tracks/musics/test.mp3',
-            'image' => 'tracks/images/test.jpg',
+            'image' => 'https://picsum.photos/seed/' . Str::random(10) . '/600/600',
             'display' => fake()->boolean(90),
             'plays_count' => fake()->numberBetween(0, 10000),
         ];
