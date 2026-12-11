@@ -1,3 +1,5 @@
+@import './theme.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,3 +7,19 @@
 [x-cloak] {
     display: none;
 }
+
+/* Surfaces blanches de Jetstream -> verre sombre */
+.bg-white { background-color: rgba(255, 255, 255, .04) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* @tailwindcss/forms met les champs sur fond blanc : on les assombrit */
+[type='text'], [type='email'], [type='password'], [type='search'], [type='number'], [type='url'], [type='file'], select, textarea {
+    background-color: rgba(255, 255, 255, .03);
+    color: var(--text);
+    border-color: rgba(255, 255, 255, .10);
+}
+[type='checkbox'], [type='radio'] { background-color: transparent; border-color: rgba(125, 165, 255, .35); color: var(--electric); }
+[type='file']::file-selector-button {
+    margin-right: .75rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgba(61, 139, 255, .55);
+    background: rgba(31, 107, 255, .22); color: #dbe7ff; cursor: pointer; transition: background-color .3s var(--ease);
+}
+[type='file']::file-selector-button:hover { background: rgba(31, 107, 255, .38); }

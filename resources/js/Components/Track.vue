@@ -1,38 +1,53 @@
 <template>
     <div
-        class="max-w-sm rounded overflow-hidden shadow-lg cursor-pointer"
+        class="track-card group glass cursor-pointer overflow-hidden"
+        :class="{ 'is-playing': playing }"
         @click="play"
     >
-      <div class="w-full h-1/2">
-        <img class="w-full h-full" :src="'storage/' + track.image">
-      </div>
-      <div class="px-6 py-4">
-        <div class="font-bold text-xl mb-2">{{ track.title }}</div>
-        <small class="text-gray-700 text-base">
-          {{ track.artist }}
-        </small>
-        <p
-          class="mt-5"
-        >
-            <Link
-                v-if="$page.props.isAdmin"
-                :href="route('tracks.edit', { track: track })"
-                class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
+        <div class="relative aspect-square overflow-hidden">
+            <img
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                :src="'storage/' + track.image"
+                :alt="track.title"
             >
-                Modifier
-            </Link>
-            <Link
-                v-if="$page.props.isAdmin"
-                :href="route('tracks.destroy', { track: track })"
-                class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
-                as="button"
-                method="delete"
-                preserve-scroll
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+            <button
+                type="button"
+                class="btn btn-primary absolute bottom-3 right-3 !h-12 !w-12 !p-0 text-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                :class="{ '!opacity-100': playing }"
+                :aria-label="playing ? 'Pause' : 'Lecture'"
+                @click.stop="play"
             >
-                Supprimer
-            </Link>
-        </p>
-      </div>
+                {{ playing ? '❚❚' : '▶' }}
+            </button>
+        </div>
+        <div class="px-5 py-4">
+            <div class="truncate text-lg font-semibold text-white">{{ track.title }}</div>
+            <small class="text-sm text-gray-400">
+                {{ track.artist }}
+            </small>
+            <p
+                v-if="$page.props.isAdmin"
+                class="mt-4 flex gap-2"
+                @click.stop
+            >
+                <Link
+                    :href="route('tracks.edit', { track: track })"
+                    class="btn btn-secondary"
+                >
+                    Modifier
+                </Link>
+                <Link
+                    :href="route('tracks.destroy', { track: track })"
+                    class="btn btn-danger"
+                    as="button"
+                    method="delete"
+                    preserve-scroll
+                >
+                    Supprimer
+                </Link>
+            </p>
+        </div>
     </div>
 </template>
 
@@ -42,6 +57,7 @@
         emits: ['play'],
         props: {
             track: Object,
+            playing: Boolean,
         },
         methods: {
             play() {

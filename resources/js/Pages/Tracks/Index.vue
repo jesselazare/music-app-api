@@ -5,24 +5,27 @@
         </template>
 
         <template #action>
-            <input v-model="search" type="search" name="search" id="search">
+            <div class="flex items-center gap-3">
+            <input v-model="search" type="search" name="search" id="search" class="field !w-64" placeholder="Rechercher un titre, un artiste…">
             <Link
                 :href="route('tracks.create')"
-                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                class="btn btn-primary"
             >
                 Créer une musique
             </Link>
+            </div>
         </template>
 
         <template #content>
-            <div class="grid grid-cols-4 gap-4">
+            <TransitionGroup tag="div" name="list" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <Track
                     v-for="track in filteredTracks"
                     :key="track.uuid"
                     :track="track"
                     @play="handlePlay"
+                    :playing="currentTrack === track.uuid && isPlaying"
                 />
-            </div>
+            </TransitionGroup>
         </template>
     </MusicLayout>
 </template>
@@ -47,6 +50,7 @@
                 audio: null,
                 currentTrack: null,
                 search: '',
+                isPlaying: false,
             }
         },
         computed: {
@@ -75,6 +79,8 @@
                 }
 
                 this.currentTrack = track.uuid;
+                this.isPlaying = !this.audio.paused;
+                this.audio.onended = () => { this.isPlaying = false; };
             }
         },
         unmounted() {

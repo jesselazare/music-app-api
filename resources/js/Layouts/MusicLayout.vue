@@ -1,58 +1,55 @@
 <template>
-    <div>
-        <nav class="bg-gray-800">
-            <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-                <div class="relative flex h-16 items-center justify-between">
-                <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-                    <div class="flex flex-shrink-0 items-center">
-                        <Link :href="route('home')">
-                            <img class="h-8 w-auto" src="/images/spotify.png">
+    <div class="min-h-screen">
+        <nav class="glass-nav sticky top-0 z-40">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex h-16 items-center justify-between">
+                    <div class="flex items-center gap-8">
+                        <Link :href="route('home')" class="flex items-center gap-2">
+                            <img class="h-8 w-auto" src="/images/spotify.png" alt="">
+                            <span class="gradient-text hidden text-lg font-extrabold tracking-wide sm:inline">music-app</span>
                         </Link>
+                        <div class="hidden gap-6 sm:flex">
+                            <Link
+                                :href="route('tracks.index')"
+                                class="nav-link"
+                                :class="{ active: route().current().includes('tracks.') }"
+                            >Musiques</Link>
+                            <Link
+                                v-if="$page.props.auth.user"
+                                :href="route('playlists.index')"
+                                class="nav-link"
+                                :class="{ active: route().current().includes('playlists.') }"
+                            >Mes playlists</Link>
+                            <Link
+                                v-if="$page.props.auth.user"
+                                :href="route('api-keys.index')"
+                                class="nav-link"
+                                :class="{ active: route().current().includes('api-keys.') }"
+                            >Clés API</Link>
+                        </div>
                     </div>
-                    <div class="hidden sm:ml-6 sm:block">
-                    <div class="flex space-x-4">
+                    <div class="flex items-center gap-3">
                         <Link
-                            :href="route('tracks.index')"
-                            class="rounded-md px-3 py-2 text-sm font-medium"
-                            :class="[route().current().includes('tracks.') ? 'text-white' : 'text-gray-500']"
-                        >Musiques</Link>
+                            v-if="! $page.props.auth.user"
+                            :href="route('login')"
+                            class="btn btn-primary"
+                        >Login</Link>
                         <Link
-                            v-if="$page.props.auth.user"
-                            :href="route('playlists.index')"
-                            class="rounded-md px-3 py-2 text-sm font-medium"
-                            :class="[route().current().includes('playlists.') ? 'text-white' : 'text-gray-500']"
-                        >Mes playlists</Link>
-                        <Link
-                            v-if="$page.props.auth.user"
-                            :href="route('api-keys.index')"
-                            class="rounded-md px-3 py-2 text-sm font-medium"
-                            :class="[route().current().includes('api-keys.') ? 'text-white' : 'text-gray-500']"
-                        >Clés API</Link>
+                            v-else
+                            :href="route('logout')"
+                            class="btn btn-secondary"
+                            method="post"
+                            as="button"
+                            preserve-scroll
+                        >Logout</Link>
                     </div>
-                    </div>
-                </div>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-                    <Link
-                        v-if="! $page.props.auth.user"
-                        :href="route('login')"
-                        class="rounded-md px-3 py-2 text-sm font-medium text-white"
-                    >Login</Link>
-                    <Link
-                        v-else
-                        :href="route('logout')"
-                        class="rounded-md px-3 py-2 text-sm font-medium text-white"
-                        method="post"
-                        as="button"
-                        preserve-scroll
-                    >Logout</Link>
-                </div>
                 </div>
             </div>
         </nav>
 
-        <div class="px-16">
-            <div class="flex justify-between items-center">
-                <h4 class="text-3xl font-bold my-8">
+        <main class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+            <div class="fade-up flex flex-wrap items-center justify-between gap-4">
+                <h4 class="gradient-text my-8 text-4xl font-extrabold">
                     <slot name="title" />
                 </h4>
                 <div>
@@ -60,7 +57,7 @@
                 </div>
             </div>
             <slot name="content" />
-        </div>
+        </main>
     </div>
 </template>
 

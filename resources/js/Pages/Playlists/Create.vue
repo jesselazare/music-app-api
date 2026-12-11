@@ -7,35 +7,35 @@
         <template #action>
             <Link
                 :href="route('playlists.index')"
-                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                class="btn btn-primary"
             >
                 Retour
             </Link>
         </template>
 
         <template #content>
-            <form @submit.prevent="submit">
+            <form class="glass fade-up max-w-2xl p-6" @submit.prevent="submit">
                 <div class="mb-4">
-                    <label class="block text-gray-700 text-sm font-bold mb-2" for="title">
+                    <label class="label" for="title">
                         Titre
                     </label>
                     <input
                         id="title"
                         v-model="form.title"
-                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                        :class="{ 'border-red-500': form.errors.title }"
+                        class="field"
+                        :class="{ '!border-red-500': form.errors.title }"
                         type="text"
                         placeholder="Title"
                         required
                     >
-                    <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
+                    <div class="mt-1 text-sm text-red-400">{{ form.errors.title }}</div>
                 </div>
 
                 <ul>
                     <li
                         v-for="track in tracks"
                         :key="track.uuid"
-                        class="flex items-center mb-2"
+                        class="mb-1 flex items-center rounded-lg px-3 py-2 transition-colors hover:bg-electric/10"
                     >
                         <input
                             :id="track.uuid"
@@ -46,7 +46,7 @@
                             :value="track.uuid"
                         >
                         <label
-                            class="text-gray-700 text-sm font-bold"
+                            class="cursor-pointer text-sm font-medium text-gray-100"
                             :for="track.uuid"
                         >
                             {{ track.title }}
@@ -57,8 +57,7 @@
                 <input
                     type="submit"
                     value="Créer la playlist"
-                    class="text-white font-bold py-2 px-4 rounded"
-                    :class="[form.processing ? 'bg-gray-500' : 'bg-blue-500 hover:bg-blue-700']"
+                    class="btn btn-primary"
                     :disabled="form.processing"
                 >
             </form>

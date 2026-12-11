@@ -6,43 +6,42 @@
 
         <template #content>
 
-            <form @submit.prevent="submit">
+            <form class="glass fade-up max-w-2xl p-6" @submit.prevent="submit">
                 <div class="mb-4">
-                    <label class="block text-gray-700 text-sm font-bold mb-2" for="title">
+                    <label class="label" for="title">
                         Titre
                     </label>
                     <input
                         id="title"
                         v-model="form.title"
-                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                        :class="{ 'border-red-500': form.errors.title }"
+                        class="field"
+                        :class="{ '!border-red-500': form.errors.title }"
                         type="text"
                         placeholder="Title"
                         required
                     >
-                    <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
+                    <div class="mt-1 text-sm text-red-400">{{ form.errors.title }}</div>
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-gray-700 text-sm font-bold mb-2" for="artist">
+                    <label class="label" for="artist">
                         Artist
                     </label>
                     <input
                         id="artist"
                         v-model="form.artist"
-                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                        :class="{ 'border-red-500': form.errors.artist }"
+                        class="field"
+                        :class="{ '!border-red-500': form.errors.artist }"
                         type="text"
                         placeholder="Artiste"
                     >
-                    <div class="text-red-500 text-sm">{{ form.errors.artist }}</div>
+                    <div class="mt-1 text-sm text-red-400">{{ form.errors.artist }}</div>
                 </div>
 
                 <input
                     type="submit"
                     value="Modifier la musique"
-                    class="text-white font-bold py-2 px-4 rounded"
-                    :class="[form.processing ? 'bg-gray-500' : 'bg-blue-500 hover:bg-blue-700']"
+                    class="btn btn-primary"
                     :disabled="form.processing"
                 >
             </form>
