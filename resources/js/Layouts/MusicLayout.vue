@@ -29,11 +29,16 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <Link
-                            v-if="! $page.props.auth.user"
-                            :href="route('login')"
-                            class="btn btn-primary"
-                        >Login</Link>
+                        <template v-if="! $page.props.auth.user">
+                            <Link
+                                :href="route('login')"
+                                class="btn btn-secondary"
+                            >Connexion</Link>
+                            <Link
+                                :href="route('register')"
+                                class="btn btn-primary"
+                            >Inscription</Link>
+                        </template>
                         <Link
                             v-else
                             :href="route('logout')"
