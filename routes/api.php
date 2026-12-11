@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\PlaylistController;
+use App\Http\Middleware\EnsureValidApiKey;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// TD clé API : toutes les routes de ce groupe exigent un header "x-api-key" valide.
+Route::middleware(EnsureValidApiKey::class)->group(function () {
+    Route::get('/playlists', [PlaylistController::class, 'index'])->name('api.playlists.index');
+});
